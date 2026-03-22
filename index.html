@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FuelMate | Instant Fuel Delivery</title>
+    <link rel="shortcut icon" href="#" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: #f8fafc;
+        }
+        .navbar-brand img {
+            height: 45px;
+            width: auto;
+            transition: transform 0.2s;
+        }
+        .navbar-brand img:hover {
+            transform: scale(1.02);
+        }
+        .nav-link {
+            font-weight: 500;
+            margin: 0 4px;
+            transition: all 0.2s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #0d6efd !important;
+            background: #eef4ff;
+            border-radius: 8px;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #0b2b26 0%, #1a4d3e 100%);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .fuel-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            display: inline-block;
+        }
+        .card-hover {
+            transition: all 0.25s ease-in-out;
+            border: none;
+            border-radius: 1.2rem;
+            overflow: hidden;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+        }
+        .service-card-img {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .card-hover:hover .service-card-img {
+            transform: scale(1.03);
+        }
+        .whyus-icon {
+            font-size: 2.5rem;
+            background: #e9f4ff;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            text-align: center;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            color: #0a58ca;
+        }
+        .step-circle {
+            width: 48px;
+            height: 48px;
+            background: #0d6efd;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+        }
+        footer a {
+            transition: opacity 0.2s;
+        }
+        footer a:hover {
+            opacity: 0.8;
+            text-decoration: underline !important;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 12px rgba(13,110,253,0.5);
+        }
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ====================== NAVBAR ====================== -->
+<nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm py-2">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%231a4d3e'/%3E%3Ctext x='50' y='70' font-size='44' text-anchor='middle' fill='white' font-weight='bold'%3E⛽%3C/text%3E%3C/svg%3E" alt="FuelMate" style="height: 42px;">
+            <span class="fw-bold fs-4" style="color: #1e3a2f;">FuelMate</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                <li class="nav-item"><a class="nav-link active" href="#home">🏠 Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">⚡ Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="track.html">📍 Track Order</a></li>
+                <li class="nav-item"><a class="nav-link" href="#whychooseus">💎 Why Choose Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="#howitworks">📋 How It Works</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a href="login.html" class="btn btn-outline-success rounded-pill px-4">Login</a>
+                <a href="register.html" class="btn btn-success rounded-pill px-4 shadow-sm">Sign up</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- ====================== HERO SECTION ====================== -->
+    <div class="container" id="home">
+        <div class="hero-section text-white mt-3">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <div class="fuel-badge mb-3">
+                        <i class="bi bi-fuel-pump"></i> 24/7 Emergency Delivery
+                    </div>
+                    <h1 class="hero-title">Fuel at your doorstep <br>in <span class="text-warning">under 30 mins</span></h1>
+                    <p class="lead mt-3 opacity-90">No more running out of fuel or waiting in long queues. Get high-quality petrol/diesel delivered safely to your vehicle — anywhere, anytime.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="form.html" class="btn btn-warning btn-lg px-4 rounded-pill fw-semibold btn-glow">⛽ Request Fuel Now</a>
+                        <a href="#services" class="btn btn-outline-light btn-lg px-4 rounded-pill">Explore services →</a>
+                    </div>
+                    <div class="mt-4 d-flex gap-4 small">
+                        <span><i class="bi bi-check-circle-fill"></i> 5000+ deliveries</span>
+                        <span><i class="bi bi-star-fill text-warning"></i> 4.9 Rating</span>
+                        <span><i class="bi bi-geo-alt-fill"></i> Chennai & suburbs</span>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%2324635b' rx='30'/%3E%3Ccircle cx='200' cy='140' r='60' fill='%23f4c542'/%3E%3Ctext x='200' y='155' text-anchor='middle' fill='white' font-size='38' font-weight='bold'%3E⛽%3C/text%3E%3Cpath d='M140 210 L260 210 L240 260 L160 260 Z' fill='%23d9a13b'/%3E%3C/svg%3E" alt="fuel delivery" class="img-fluid" style="max-height: 260px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================== SERVICES SECTION ====================== -->
+    <section id="services" class="container my-5 pt-4">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill"><i class="bi bi-fuel-pump"></i> Premium Services</span>
+            <h2 class="display-6 fw-bold mt-2">Choose your fuel & delivery plan</h2>
+            <p class="text-secondary">Instant dispatch • Contactless • Digital payment</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 shadow-sm">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%232c3e2f'/%3E%3Ctext x='200' y='130' text-anchor='middle' fill='white' font-size='34' font-weight='bold'%3EPETROL%3C/text%3E%3C/svg%3E" class="card-img-top service-card-img" alt="Petrol">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title fw-bold">Petrol Delivery</h5>
+                            <span class="badge bg-success rounded-pill">Popular</span>
+                        </div>
+                        <p class="card-text text-secondary">High octane premium petrol for bikes & cars. Quick, safe & spill-free.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="fw-bold fs-5">₹112/Litre</span>
+                            <a href="form.html" class="btn btn-sm btn-outline-primary rounded-pill">Request →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 shadow-sm">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%234a3a2a'/%3E%3Ctext x='200' y='130' text-anchor='middle' fill='white' font-size='34' font-weight='bold'%3EDIESEL%3C/text%3E%3C/svg%3E" class="card-img-top service-card-img" alt="Diesel">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Diesel Delivery</h5>
+                        <p class="card-text text-secondary">High-efficiency diesel for cars, trucks & SUVs. Trusted quality assured.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="fw-bold fs-5">₹96/Litre</span>
+                            <a href="form.html" class="btn btn-sm btn-outline-primary rounded-pill">Request →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-hover h-100 shadow-sm">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 240'%3E%3Crect width='400' height='240' fill='%233d5a68'/%3E%3Ctext x='200' y='130' text-anchor='middle' fill='white' font-size='30' font-weight='bold'%3EEMERGENCY%3C/text%3E%3C/svg%3E" class="card-img-top service-card-img" alt="Emergency">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Emergency Rescue</h5>
+                        <p class="card-text text-secondary">Out of fuel on highway? We reach anywhere in Chennai within 30 mins.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="fw-bold fs-5">Same rate</span>
+                            <a href="form.html" class="btn btn-sm btn-outline-danger rounded-pill">SOS →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== HOW IT WORKS ====================== -->
+    <section id="howitworks" class="container my-5 py-3">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">How FuelMate works</h2>
+            <p class="text-secondary">Simple, transparent, and fast — from request to delivery</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="step-circle">1</div>
+                <h5>📍 Enter Location</h5>
+                <p class="text-secondary">Share your exact location & fuel type via our form.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-circle">2</div>
+                <h5>⏱️ Instant Dispatch</h5>
+                <p class="text-secondary">Nearest delivery partner assigned instantly.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-circle">3</div>
+                <h5>🚚 Real-time Tracking</h5>
+                <p class="text-secondary">Track your order live using unique ID.</p>
+            </div>
+            <div class="col-md-3">
+                <div class="step-circle">4</div>
+                <h5>✅ Safe Refueling</h5>
+                <p class="text-secondary">Contactless delivery & digital payment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== WHY CHOOSE US ====================== -->
+    <section id="whychooseus" class="container my-5 pt-3">
+        <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm">
+            <div class="text-center mb-5">
+                <i class="bi bi-stars fs-1 text-warning"></i>
+                <h2 class="fw-bold mt-2">Why drivers love FuelMate</h2>
+                <p class="text-secondary">Reliability, speed, and total peace of mind</p>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-md-3">
+                    <div class="whyus-icon mx-auto"><i class="bi bi-lightning-charge fs-1"></i></div>
+                    <h5>Lightning Fast</h5>
+                    <p>Average delivery time: 20-25 mins in city limits</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="whyus-icon mx-auto"><i class="bi bi-shield-check fs-1"></i></div>
+                    <h5>100% Safety</h5>
+                    <p>Certified handlers & fire-safe equipment</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="whyus-icon mx-auto"><i class="bi bi-currency-rupee fs-1"></i></div>
+                    <h5>Best Price</h5>
+                    <p>No surge pricing, same as pump rates + small conv fee</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="whyus-icon mx-auto"><i class="bi bi-headset fs-1"></i></div>
+                    <h5>24/7 Support</h5>
+                    <p>Call or chat support — we never sleep</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== CALL TO ACTION BANNER ====================== -->
+    <div class="container my-5">
+        <div class="bg-gradient rounded-4 p-4 p-md-5 text-white" style="background: linear-gradient(120deg, #0f2c23, #1f6e5c);">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3 class="fw-bold">Running low on fuel? <i class="bi bi-fuel-pump"></i></h3>
+                    <p class="mb-0">Get fuel delivered in minutes — avoid the stress. Join 10,000+ happy customers.</p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a href="form.html" class="btn btn-warning btn-lg rounded-pill fw-bold px-5">Request Now →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer class="bg-dark text-white mt-5 pt-5 pb-3">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%234c9a8a'/%3E%3Ctext x='50' y='70' font-size='44' text-anchor='middle' fill='white'%3E⛽%3C/text%3E%3C/svg%3E" style="height: 38px;" alt="icon">
+                    <span class="fs-4 fw-semibold">FuelMate</span>
+                </div>
+                <p>India's fastest on-demand fuel delivery network. Serving Chennai & expanding soon.</p>
+                <div class="d-flex gap-3 fs-5">
+                    <i class="bi bi-twitter"></i>
+                    <i class="bi bi-instagram"></i>
+                    <i class="bi bi-facebook"></i>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <h6 class="fw-bold mb-3">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                    <li class="mt-2"><a href="#services" class="text-white-50 text-decoration-none">Services</a></li>
+                    <li class="mt-2"><a href="track.html" class="text-white-50 text-decoration-none">Track Order</a></li>
+                    <li class="mt-2"><a href="#whychooseus" class="text-white-50 text-decoration-none">Why Us</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="fw-bold mb-3">Support</h6>
+                <ul class="list-unstyled">
+                    <li><i class="bi bi-envelope me-2"></i> help@fuelmate.in</li>
+                    <li class="mt-2"><i class="bi bi-telephone me-2"></i> +91 99400 56789</li>
+                    <li class="mt-2"><i class="bi bi-geo-alt me-2"></i> Chennai, Tamil Nadu</li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="fw-bold mb-3">Download App (Coming Soon)</h6>
+                <div class="d-flex gap-2">
+                    <span class="badge bg-secondary p-2"><i class="bi bi-apple"></i> App Store</span>
+                    <span class="badge bg-secondary p-2"><i class="bi bi-google-play"></i> Google Play</span>
+                </div>
+                <p class="mt-3 small text-white-50">© 2026 FuelMate | All rights reserved</p>
+            </div>
+        </div>
+        <hr class="mt-4 opacity-25">
+        <div class="text-center small text-white-50">
+            <i class="bi bi-shield-check"></i> Safe & Eco-friendly fuel delivery | GST & MSME registered
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
